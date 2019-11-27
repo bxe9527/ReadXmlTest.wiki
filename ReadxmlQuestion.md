@@ -1,4 +1,6 @@
-IEnumerator GetXmlInfo(string path)
+#header
+
+    IEnumerator GetXmlInfo(string path)
     {
         WWW www = new WWW(path);
         yield return www;
@@ -31,24 +33,27 @@ IEnumerator GetXmlInfo(string path)
                 //Debug.Log(xmlAttributeCollection["title"].Value);
             }
             Debug.Log(quectionDic[3].Title);
-            SetTest();
+          
         }
     }
-public class QuestionClass
-{
-    public string Title;
-    public string Answer;
-    public string OptionA;
-    public string OptionB;
-    public string OptionC;
-    public string OptionD;
-    public QuestionClass(XmlElement test)
+
+#header
+
+    public class QuestionClass
     {
-        Title= test.ChildNodes[0].InnerText  ;
-        Answer= test.ChildNodes[1].InnerText;
-        OptionA= test.ChildNodes[2].InnerText;
-        OptionB= test.ChildNodes[3].InnerText;
-        OptionC= test.ChildNodes[4].InnerText;
-        OptionD= test.ChildNodes[5].InnerText;
-    }
-}
+         public string Title;
+         public string Answer;
+         public string OptionA;
+         public string OptionB;
+         public string OptionC;
+         public string OptionD;
+        public QuestionClass(XmlElement test)
+       {
+         Title= test.ChildNodes[0].InnerText  ;
+         Answer= test.ChildNodes[1].InnerText;
+         OptionA= test.ChildNodes[2].InnerText;
+         OptionB= test.ChildNodes[3].InnerText;
+         OptionC= test.ChildNodes[4].InnerText;
+         OptionD= test.ChildNodes[5].InnerText;
+       }
+     }
